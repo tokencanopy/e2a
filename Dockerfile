@@ -13,7 +13,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -o /e2a ./cmd/e2a
 
-FROM alpine:3.24
+FROM alpine:3.25
 # Capability marker: this image speaks PROXY protocol v1/v2 on the SMTP
 # listener (smtp.proxy_trusted_cidrs). Deploy automation (e2a-ops) refuses to
 # put a release without this label behind HAProxy's send-proxy-v2.
